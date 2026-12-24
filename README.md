@@ -58,6 +58,17 @@ python src/mock_api.py
 uvicorn src.api:app --host 0.0.0.0 --port 8005
 ```
 
+## Docker
+
+```bash
+docker build -t ayn237-module5 .
+docker run -p 8005:8005 ayn237-module5
+```
+
+Variables d'environnement : `PORT` (8005) et `MODEL_DIR` (`/app/models`).
+
+Les poids `.pt` sont suivis par Git LFS : après un clone, lancer `git lfs install` puis `git lfs pull` avant de construire l'image.
+
 ## Utilisation directe (fonctions simples)
 
 ```python
@@ -77,4 +88,4 @@ print(forecast("Plomberie", [10, 12, 11, 14, 15], 2))
 
 ## Limites
 
-Les sessions et la série de demande sont simulées ; voir `docs/NOTE_LIMITES_DONNEES_SIMULEES.md`. Le catalogue réel est conservé dans `data/products.json`. Pas de Docker : transmission simplifiée.
+Les sessions et la série de demande sont simulées ; voir `docs/NOTE_LIMITES_DONNEES_SIMULEES.md`. Le catalogue réel est conservé dans `data/products.json`.
