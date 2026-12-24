@@ -7,7 +7,7 @@ from fastapi import FastAPI
 from pydantic import BaseModel, Field
 from typing import List
 
-from mock_service import health, recommend, forecast
+from mock_service import health, info, recommend, forecast
 
 app = FastAPI(title="Module 5 - Doublure C6 (Mock)")
 
@@ -26,6 +26,11 @@ class ForecastRequest(BaseModel):
 @app.get("/health")
 def health_endpoint():
     return health()
+
+
+@app.get("/info")
+def info_endpoint():
+    return info()
 
 
 @app.post("/recommend")

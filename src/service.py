@@ -11,7 +11,10 @@ MODEL_DIR = os.getenv("MODEL_DIR", ".")
 REC_PATH = os.path.join(MODEL_DIR, "gru_recommender.pt")
 FORECAST_PATH = os.path.join(MODEL_DIR, "lstm_forecaster.pt")
 
+VERSION = "0.2.0"
+
 rec_model = None
+data_version = None
 item2idx = {}
 idx2item = {}
 popular_items = []
@@ -23,7 +26,7 @@ forecast_window = 5
 
 def load_models(model_dir=None):
     # Charge les poids entraînés depuis le dossier indiqué.
-    global rec_model, item2idx, idx2item, popular_items, forecast_model, forecast_window
+    global rec_model, data_version, item2idx, idx2item, popular_items, forecast_model, forecast_window
     global MODEL_DIR, REC_PATH, FORECAST_PATH
     if model_dir is not None:
         MODEL_DIR = model_dir
@@ -35,6 +38,7 @@ def load_models(model_dir=None):
         item2idx = ckpt["item2idx"]
         idx2item = ckpt["idx2item"]
         popular_items = ckpt["popular_items"]
+        data_version = ckpt["data_version"]
         rec_model = SessionRNN(len(item2idx), embed_dim=32, hidden_dim=64, rnn_type="GRU")
         rec_model.load_state_dict(ckpt["model_state"])
         rec_model.eval()
@@ -53,6 +57,17 @@ def health():
         "status": "ok",
         "recommender_loaded": rec_model is not None,
         "forecaster_loaded": forecast_model is not None,
+    }
+
+
+def info():
+    # Décrit la version du service, les modèles et les données.
+    return {
+        "service": "recommandation",
+        "version": VERSION,
+        "models": {"recommend": "GRU", "forecast": "LSTM"},
+        "data_version": data_version,
+        "products": len(item2idx),
     }
 
 

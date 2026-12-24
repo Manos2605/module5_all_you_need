@@ -3,6 +3,17 @@ def health():
     return {"status": "ok", "mode": "mock"}
 
 
+def info():
+    # Mêmes champs que le vrai service.
+    return {
+        "service": "recommandation",
+        "version": "0.2.0",
+        "models": {"recommend": "mock", "forecast": "mock"},
+        "data_version": "mock",
+        "products": 6,
+    }
+
+
 def recommend(session_items, top_k=5):
     # Réponses fabriquées fixes pour débloquer les autres modules.
     fake_catalog = ["21", "23", "27", "29", "30", "36"]

@@ -89,3 +89,19 @@ def test_meme_format_que_la_doublure():
     import mock_service
     assert recommend(["21"], 2).keys() == mock_service.recommend(["21"], 2).keys()
     assert forecast("Plomberie", [10], 2).keys() == mock_service.forecast("Plomberie", [10], 2).keys()
+
+
+def test_info():
+    import mock_service
+    data = client.get("/info").json()
+    assert data["products"] == 1762
+    assert data["data_version"]
+    assert data.keys() == mock_service.info().keys()
+
+
+def test_baseline_categorie():
+    from baselines import CategoryBaseline
+    b = CategoryBaseline({"a": "x", "b": "x", "c": "y"})
+    b.fit([["a", "b"], ["c", "b"]])
+    assert b.predict(["a"]) == ["b"]
+    assert b.predict([]) == []

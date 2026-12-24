@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: AllYouNeed 237 - Service Recommandation & Prévision (Module 5 - Contrat C6)
-  version: 0.1.0
+  version: 0.2.0
   description: API de recommandation par session (GRU/LSTM) et prévision de demande par catégorie.
 paths:
   /health:
@@ -10,6 +10,31 @@ paths:
       responses:
         '200':
           description: Service opérationnel
+  /info:
+    get:
+      summary: Version du service, modèles utilisés et version des données
+      responses:
+        '200':
+          description: Informations sur le service
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [service, version, models, data_version, products]
+                properties:
+                  service:
+                    type: string
+                  version:
+                    type: string
+                  models:
+                    type: object
+                    additionalProperties:
+                      type: string
+                  data_version:
+                    type: string
+                    nullable: true
+                  products:
+                    type: integer
   /recommend:
     post:
       summary: Prédire les prochains articles consultés ("Vous aimerez aussi")

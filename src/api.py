@@ -8,7 +8,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 from typing import List
 
-from service import load_models, health, recommend, forecast
+from service import load_models, health, info, recommend, forecast
 
 MODEL_DIR = os.getenv("MODEL_DIR", ".")
 
@@ -44,6 +44,11 @@ def check(result):
 @app.get("/health")
 def health_endpoint():
     return health()
+
+
+@app.get("/info")
+def info_endpoint():
+    return info()
 
 
 @app.post("/recommend")
