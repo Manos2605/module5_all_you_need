@@ -5,7 +5,7 @@ Service de recommandation par session (« Vous aimerez aussi ») et de prévisio
 ## Architecture
 
 - `src/models.py` : classes PyTorch partagées (`SessionRNN`, `DemandLSTM`).
-- `src/baselines.py` : baselines de référence et métriques (`Recall@K`, `MRR@K`).
+- `src/baselines.py` : baselines de référence et métriques (`HR@K`, `MRR@K`).
 - `src/service.py` : fonctions simples du service réel (`health`, `recommend`, `forecast`, `load_models`).
 - `src/mock_service.py` : fonctions simples de la doublure (mock).
 - `src/api.py` / `src/mock_api.py` : enveloppes FastAPI (optionnelles).
@@ -25,18 +25,19 @@ Service de recommandation par session (« Vous aimerez aussi ») et de prévisio
 
 ## Résultats (données simulées)
 
-| Recommandation | Recall@5 | MRR@5 |
+| Recommandation | HR@10 | MRR@10 |
 |---|---|---|
-| Popularité | 0,033 | 0,014 |
+| Popularité | 0,040 | 0,015 |
+| Même Catégorie | 0,347 | 0,107 |
 | Dernier Vu | 0,890 | 0,744 |
-| GRU (utilisé par le service) | 0,875 | 0,710 |
-| LSTM | 0,883 | 0,717 |
+| GRU (utilisé par le service) | 0,888 | 0,712 |
+| LSTM | 0,885 | 0,717 |
 
-| Prévision | MAE |
-|---|---|
-| Dernière valeur (naïve) | 5,84 |
-| Moyenne mobile (5 semaines) | 4,40 |
-| LSTM | 4,42 |
+| Prévision | MAE | sMAPE |
+|---|---|---|
+| Dernière valeur (naïve) | 5,84 | 8,11 % |
+| Moyenne mobile (5 semaines) | 4,40 | 6,18 % |
+| LSTM | 4,42 | 6,17 % |
 
 Les réseaux récurrents ne battent pas la meilleure baseline simple. L'explication est dans le notebook.
 
