@@ -66,7 +66,7 @@ docker build -t ayn237-module5 .
 docker run -p 8005:8005 ayn237-module5
 ```
 
-Variables d'environnement : `PORT` (8005) et `MODEL_DIR` (`/app/models`).
+Variables d'environnement : `PORT` (8005) et `MODEL_DIR` (`/app/models`). Pour les changer, copier `.env.example` en `.env` et ajouter `--env-file .env` à `docker run`.
 
 Les poids `.pt` sont suivis par Git LFS : après un clone, lancer `git lfs install` puis `git lfs pull` avant de construire l'image.
 
