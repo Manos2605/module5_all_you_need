@@ -11,15 +11,34 @@ Service de recommandation par session (« Vous aimerez aussi ») et de prévisio
 - `src/api.py` / `src/mock_api.py` : enveloppes FastAPI (optionnelles).
 - `notebooks/module5_models.ipynb` : entraînement, comparaison, visualisation, sauvegarde des poids.
 - `data/products.json` : catalogue réel (1 762 produits) conservé pour l'entraînement.
-- `tests/` : tests de contrat et de fumée.
+- `src/collect_catalog.py` : récupère le catalogue du site en une seule requête.
+- `docs/openapi_c6.yaml` : contrat C6.
+- `tests/` : tests de la doublure et du vrai service.
 
 ## Modèles et paramètres
 
 - Recommandation (`SessionRNN`) : embedding 32, hidden 64, GRU, sortie sur le vocabulaire des produits (1 762). Sessions de longueur max 6, padding à gauche.
-- Prévision (`DemandLSTM`) : entrée 1, hidden 32, sortie 1. Fenêtre glissante de 5 semaines.
+- Prévision (`DemandLSTM`) : entrée 1, hidden 32, sortie 1. Fenêtre glissante de 5 semaines, divisée par sa moyenne pour marcher à toutes les échelles.
 - Entraînement recommandation : 12 époques, batch 32, lr 0.005.
 - Entraînement prévision : 80 époques, lr 0.01.
-- Données : 600 sessions simulées par catégorie, split 80/20.
+- Données : 3 000 sessions simulées (split 80/20) et 100 semaines de demande simulée par catégorie (test sur les 20 dernières).
+
+## Résultats (données simulées)
+
+| Recommandation | Recall@5 | MRR@5 |
+|---|---|---|
+| Popularité | 0,033 | 0,014 |
+| Dernier Vu | 0,890 | 0,744 |
+| GRU (utilisé par le service) | 0,875 | 0,710 |
+| LSTM | 0,883 | 0,717 |
+
+| Prévision | MAE |
+|---|---|
+| Dernière valeur (naïve) | 5,84 |
+| Moyenne mobile (5 semaines) | 4,40 |
+| LSTM | 4,42 |
+
+Les réseaux récurrents ne battent pas la meilleure baseline simple. L'explication est dans le notebook.
 
 ## Installation et lancement
 
@@ -27,7 +46,7 @@ Service de recommandation par session (« Vous aimerez aussi ») et de prévisio
 pip install -r requirements.txt
 
 # Entraîner les modèles (génère les poids et les graphiques)
-python -m nbconvert --to notebook --execute notebooks/module5_models.ipynb
+python -m nbconvert --to notebook --execute --inplace notebooks/module5_models.ipynb
 
 # Tests
 pytest
@@ -48,6 +67,13 @@ load_models(".")
 print(recommend(["21", "23"], 3))
 print(forecast("Plomberie", [10, 12, 11, 14, 15], 2))
 ```
+
+## Champ `source` des réponses
+
+- `session` : recommandation calculée à partir de la session du client.
+- `popularite` : session vide ou produits inconnus, on propose les articles populaires.
+- `lstm` : prévision du modèle.
+- `mock` : réponse de la doublure.
 
 ## Limites
 
