@@ -4,7 +4,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from fastapi import FastAPI
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from typing import List
 
 from mock_service import health, recommend, forecast
@@ -14,13 +14,13 @@ app = FastAPI(title="Module 5 - Doublure C6 (Mock)")
 
 class RecommendRequest(BaseModel):
     session_items: List[str]
-    top_k: int = 5
+    top_k: int = Field(5, ge=1, le=50)
 
 
 class ForecastRequest(BaseModel):
     category: str
-    history: List[float]
-    horizon: int = 3
+    history: List[float] = Field(min_length=1)
+    horizon: int = Field(3, ge=1, le=12)
 
 
 @app.get("/health")

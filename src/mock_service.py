@@ -8,12 +8,12 @@ def recommend(session_items, top_k=5):
     fake_catalog = ["21", "23", "27", "29", "30", "36"]
     recommendations = [item for item in fake_catalog if item not in session_items][:top_k]
     return {
-        "input_session": session_items,
         "recommendations": [
             {"product_id": pid, "score": round(0.9 - i * 0.1, 2)}
             for i, pid in enumerate(recommendations)
         ],
-        "source": "mock_c6",
+        "source": "mock",
+        "note": "Réponse fabriquée (doublure)",
     }
 
 
@@ -24,5 +24,6 @@ def forecast(category, history, horizon=3):
     return {
         "category": category,
         "forecast": preds,
-        "source": "mock_c6",
+        "source": "mock",
+        "note": "Réponse fabriquée (doublure)",
     }
