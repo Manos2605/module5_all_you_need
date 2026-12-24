@@ -87,6 +87,12 @@ print(forecast("Plomberie", [10, 12, 11, 14, 15], 2))
 - `lstm` : prévision du modèle.
 - `mock` : réponse de la doublure.
 
-## Limites
+## Limites des données simulées
 
-Les sessions et la série de demande sont simulées ; voir `docs/NOTE_LIMITES_DONNEES_SIMULEES.md`. Le catalogue réel est conservé dans `data/products.json`.
+- **Pas de vrais clients :** le site n'a pas d'historique d'achats. Les sessions et la demande sont simulées, seul le catalogue (`data/products.json`) est réel. Les résultats sont donc indicatifs.
+- **Simulation favorable à « Dernier Vu » :** l'article suivant dépend seulement du dernier article vu. Les scores élevés ne disent rien sur de vrais clients.
+- **Pas de saisonnalité affirmée :** rien ne la montre dans les données, donc on n'en ajoute pas.
+- **Catégories déséquilibrées :** de 14 à 370 produits. Un bon score sur une petite catégorie est facile à obtenir.
+- **Écart avec l'énoncé :** 1 596 produits au relevé du 24 novembre 2026, 1 762 dans notre collecte.
+
+Quand de vraies sessions seront disponibles, il faudra réentraîner les modèles.
